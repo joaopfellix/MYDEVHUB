@@ -358,5 +358,13 @@
   $$('[data-cookie]').forEach(b => b.addEventListener('click', () => { store.set(b.dataset.cookie); showCookie(false); document.dispatchEvent(new CustomEvent('mdh:consent', { detail: b.dataset.cookie })); }));
   $$('[data-cookie-open]').forEach(b => b.addEventListener('click', () => showCookie(true)));
   if (box && !store.get()) setTimeout(() => showCookie(true), 1600);
+  /* "Visto em": cada cartão lista sozinho os projetos da página marcados com a mesma data-prova */
+  const projs = [...document.querySelectorAll('article.proj[data-prova]')];
+  if (projs.length) document.querySelectorAll('.card[data-prova]').forEach(c => {
+    const alvo = c.querySelector('.where b');
+    const nomes = projs.filter(p => p.dataset.prova.split(' ').includes(c.dataset.prova)).map(p => (p.querySelector('h3') || {}).textContent).filter(Boolean);
+    if (!alvo || !nomes.length) return;
+    alvo.textContent = nomes.length === projs.length ? 'todos os projetos' : nomes.length > 1 ? nomes.slice(0, -1).join(', ') + ' e ' + nomes[nomes.length - 1] : nomes[0];
+  });
   window.MDH = Object.freeze({ consent: () => (store.get() || {}).v || null });
 })();
