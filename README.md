@@ -8,6 +8,7 @@ Site profissional de João Félix, desenvolvedor web em Itumbiara-GO. Reúne os 
 
 | Projeto | O que é | Destaques |
 | --- | --- | --- |
+| [Radar](https://radar.mydevhub.club) | Plataforma que encontra comércios sem site e gera o site com IA, produto próprio | Busca por nicho e região, site gerado por IA e publicado num link, mapa do Brasil em 3D no navegador. Em pré-lançamento |
 | [Nexus Mídia](https://nexusmidia.club) | Painel de serviços para redes sociais | Login e banco de dados no Supabase, Pix integrado, envio automático de pedidos e estorno automático |
 | [Point Cut](https://pointcut.club) | Site e área do cliente de uma barbearia em Itumbiara | Agendamento em tempo real e planos mensais de assinatura |
 | [Sorteio Certo](https://sorteiocerto.com) | Sorteador para Instagram, produto próprio | Sorteio auditável com link público de conferência, certificado em PDF e Pix dentro do site. [Código aberto](https://github.com/joaopfellix/sorteiocerto) |
