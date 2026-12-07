@@ -1,9 +1,12 @@
 /* Medição de visitas e anúncios (Pixel da Meta + Metricool).
    Só carrega se a pessoa clicar em "Aceitar" no aviso de cookies (LGPD).
-   Para ligar o Pixel, coloque o ID dele em PIXEL_ID (só números). */
+   Para ligar o Pixel, coloque o ID dele em PIXEL_ID (só números).
+   Para ligar o Google Analytics 4, coloque o ID de métricas em GA4_ID
+   (formato G-XXXXXXXXXX, em Admin > Fluxos de dados). Vazio = desligado. */
 (() => {
   'use strict';
   const PIXEL_ID = '1802510040968258';   // Pixel "My Dev Hub"
+  const GA4_ID = '';                      // Google Analytics 4: ex. 'G-XXXXXXXXXX'
   const METRICOOL_HASH = '707d638ccd7085221b641e24dc5801d'; // marca mydevhub.club no Metricool
 
   const path = location.pathname;
@@ -28,6 +31,20 @@
       load('https://tracker.metricool.com/resources/be.js', () => {
         try { window.beTracker.t({ hash: METRICOOL_HASH }); } catch (e) {}
       });
+    }
+
+    // Google Analytics 4 (só com GA4_ID preenchido)
+    if (/^G-[A-Z0-9]{4,20}$/.test(GA4_ID)) {
+      window.dataLayer = window.dataLayer || [];
+      const gtag = window.gtag = function () { window.dataLayer.push(arguments); };
+      gtag('js', new Date());
+      gtag('config', GA4_ID, { anonymize_ip: true });
+      load('https://www.googletagmanager.com/gtag/js?id=' + GA4_ID);
+      // clique em "Começar" (vai pro cadastro na plataforma)
+      document.addEventListener('click', e => {
+        const a = e.target.closest && e.target.closest('a[href^="https://radar.mydevhub.club"]');
+        if (a) gtag('event', 'generate_lead', { link_text: a.textContent.trim().slice(0, 60) });
+      }, true);
     }
 
     // Pixel da Meta
