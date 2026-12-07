@@ -15,14 +15,14 @@
 
   /* ---------- links ---------- */
   $$('[data-wa]').forEach(a => {
-    a.href = waLink(a.dataset.wa || 'Olá, João! Vim pelo site da My Dev Hub.');
+    a.href = waLink(a.dataset.wa || 'Olá! Vim pelo site da My Dev Hub.');
     a.target = '_blank'; a.rel = 'noopener noreferrer';
   });
   // compra: o link do checkout fica num só lugar, em <body data-checkout="...">
   const checkout = (document.body.dataset.checkout || '').trim();
   $$('[data-buy]').forEach(a => {
     if (/^https:\/\//.test(checkout)) { a.href = checkout; a.removeAttribute('target'); }
-    else { a.href = waLink(a.dataset.buy); a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+    else { a.href = 'mailto:suporte@mydevhub.club?subject=' + encodeURIComponent('Compra no site') + '&body=' + encodeURIComponent(a.dataset.buy); }
   });
   $$('a[target="_blank"]').forEach(a => { a.rel = 'noopener noreferrer'; });
   $$('[data-year]').forEach(e => { e.textContent = new Date().getFullYear(); });
