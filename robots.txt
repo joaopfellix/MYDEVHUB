@@ -1,3 +1,6 @@
+# mydevhub.club
+# Páginas internas (briefing, demos, obrigado) usam noindex na própria página,
+# por isso não são bloqueadas aqui: o Google precisa ler a tag para obedecer.
 User-agent: *
 Allow: /
 
