@@ -138,3 +138,14 @@
 .field input.range::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 5px rgba(26,209,255,.2),0 0 18px rgba(26,209,255,.6)}
 .field input.range::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 5px rgba(26,209,255,.2),0 0 18px rgba(26,209,255,.6)}
 @media(max-width:820px){.calc{grid-template-columns:1fr}}
+
+/* Plataforma · painel maior no topo */
+
+/* Fundo do topo sem WebGL: aurora azul em CSS, animada */
+.no-gl .hero::before{inset:-20%;background:
+  radial-gradient(38% 34% at 72% 58%,rgba(22,70,255,.55),transparent 70%),
+  radial-gradient(30% 28% at 88% 82%,rgba(26,209,255,.28),transparent 70%),
+  radial-gradient(34% 30% at 58% 32%,rgba(10,42,158,.5),transparent 72%);
+  animation:aurora 18s ease-in-out infinite alternate}
+@keyframes aurora{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-4%,3%,0) scale(1.08)}100%{transform:translate3d(3%,-3%,0) scale(1.03)}}
+@media(prefers-reduced-motion:reduce){.no-gl .hero::before{animation:none}}
