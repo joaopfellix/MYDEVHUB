@@ -4,10 +4,12 @@
   'use strict';
   const cv = document.querySelector('canvas.shader');
   if (!cv) return;
+  // sem WebGL (aceleração de hardware desligada, GPU bloqueada): o CSS assume com a aurora animada
+  const fallback = () => document.documentElement.classList.add('no-gl');
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let gl;
   try { gl = cv.getContext('webgl', { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'low-power', preserveDrawingBuffer: false }); } catch (e) {}
-  if (!gl) return;
+  if (!gl) { fallback(); return; }
 
   const VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
   const FS = `precision mediump float;
@@ -36,10 +38,10 @@ gl_FragColor=vec4(col,1.);
 }`;
   const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; };
   const vs = sh(gl.VERTEX_SHADER, VS), fs = sh(gl.FRAGMENT_SHADER, FS);
-  if (!vs || !fs) return;
+  if (!vs || !fs) { fallback(); return; }
   const pr = gl.createProgram();
   gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr);
-  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { fallback(); return; }
   gl.useProgram(pr);
   const buf = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, buf);
@@ -76,6 +78,7 @@ gl_FragColor=vec4(col,1.);
     raf = requestAnimationFrame(loop);
   };
   const start = () => { if (!raf && !RM) raf = requestAnimationFrame(loop); };
+  cv.addEventListener('webglcontextlost', e => { e.preventDefault(); fallback(); });
   draw(performance.now());
   requestAnimationFrame(() => cv.classList.add('on'));
   if (RM) { addEventListener('resize', () => draw(performance.now())); return; }
