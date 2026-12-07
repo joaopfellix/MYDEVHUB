@@ -38,11 +38,12 @@
   $$('.sheet a').forEach((a, i) => a.style.setProperty('--d', (0.04 + i * 0.035).toFixed(3) + 's'));
   addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
   document.addEventListener('click', e => { if (head.classList.contains('open') && !head.contains(e.target)) setMenu(false); });
+  $$('.sheet a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 
   // indicador que desliza entre as abas
   const tabs = $('.tabs'), ind = $('.tab-ind');
   if (tabs && ind) {
-    const cur = $('a[aria-current]', tabs);
+    let cur = $('a[aria-current]', tabs);
     const moveTo = a => {
       if (!a) { ind.style.opacity = 0; return; }
       ind.style.width = a.offsetWidth + 'px';
@@ -54,6 +55,19 @@
     const place = () => { ind.style.transition = 'none'; moveTo(cur); ind.offsetWidth; ind.style.transition = ''; };
     (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(place);
     addEventListener('resize', place);
+    // abas que levam a seções da mesma página: a aba acompanha a rolagem
+    const secs = $$('a[href^="#"]', tabs).map(a => [a, document.getElementById(a.getAttribute('href').slice(1))]).filter(x => x[1]);
+    if (secs.length && 'IntersectionObserver' in window) {
+      const home = $('a[aria-current]', tabs), vis = new Map();
+      const mark = a => { $$('a', tabs).forEach(x => x.removeAttribute('aria-current')); a.setAttribute('aria-current', a === home ? 'page' : 'location'); cur = a; moveTo(a); };
+      const io = new IntersectionObserver(es => {
+        es.forEach(e => vis.set(e.target, e.isIntersecting));
+        const on = secs.find(([, sec]) => vis.get(sec));
+        const next = on ? on[0] : home;
+        if (next && next !== cur) mark(next);
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      secs.forEach(([, sec]) => io.observe(sec));
+    }
   }
   // brilho na borda do vidro acompanha o mouse
   if (headIn && FINE && !RM) headIn.addEventListener('pointermove', e => {
