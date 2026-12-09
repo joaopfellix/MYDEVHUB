@@ -641,3 +641,4 @@ body.cookie-open .to-top.has-wa{bottom:calc(78px + var(--ch,0px))}
 @media(max-width:640px){.fund-top{flex-direction:column;align-items:flex-start;gap:1.2rem}.fund-foto{width:7rem;height:7rem}}
 .preencher{color:#ffd166;background:rgba(255,209,102,.08);border:1px dashed rgba(255,209,102,.5);border-radius:8px;padding:.1rem .35rem}
 .fund-foto.preencher{border-radius:50%;padding:0}
+.fund-foto picture{display:block;width:100%;height:100%}.fund-foto{box-shadow:0 0 0 3px rgba(26,209,255,.25),0 10px 40px rgba(26,209,255,.15)}
